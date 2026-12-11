@@ -84,7 +84,18 @@ Original value: alex@example.com
 
 ## 🧪 6. Lab 2 · Encrypt the Original Values
 
-Open the encrypted token vault demo directory in your home directory. The encryption key is already configured for your account.
+Open the encrypted token vault demo directory in your home directory. Generate a key once as your normal user. These commands create the key outside the demo directory and prevent accidentally overwriting an existing key.
+
+```bash
+(
+  umask 077
+  mkdir -p "$HOME/.config/token-vault-demo"
+  set -o noclobber
+  python3 -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())' \
+    > "$HOME/.config/token-vault-demo/vault.key"
+  cat $HOME/.config/token-vault-demo/vault.key
+)
+```
 
 Run the writer and enter `alex@example.com`. The terminal hides the value as you type.
 
